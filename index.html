@@ -547,7 +547,7 @@ body.touch.walking #joy{display:block}
           <ul>
             <li><strong>Fronte:</strong> dimljeni hrast bez ručki, crni mat Gola profili, gornje fronte 2 cm ispod korpusa kao hvat.</li>
             <li><strong>Ploča i zid:</strong> calacatta 4 cm i obloga 90–150 cm.</li>
-            <li><strong>Linija 204:</strong> vrh frižidera, kolone i vrata gornjih u jednoj fugi, klapne do 260.</li>
+            <li><strong>Gornji elementi:</strong> visoka vrata u komadu 148–257, crna sjena-fuga do plafona; na otvoru vitrina s dimljenim staklom.</li>
             <li><strong>Svjetlo:</strong> LED 3000 K ispod svih gornjih i u garaži.</li>
           </ul>
           <div class="callout">
@@ -1826,6 +1826,8 @@ function kitTick(dt){
     var bh=Math.min(18,h1-h0-6), y0=h0+2;
     if(n==='S'){ var e=b0, s=b0-depth;
       P(p,a0+3,a1-3,y0,y0+1,s,e,F.legra); P(p,a0+3,a0+4.2,y0,y0+bh,s,e,F.legra); P(p,a1-4.2,a1-3,y0,y0+bh,s,e,F.legra); P(p,a0+4.2,a1-4.2,y0,y0+bh*.8,s,s+1,F.legra) }
+    else if(n==='N'){ var e3=b1, s3=b1+depth;
+      P(p,a0+3,a1-3,y0,y0+1,e3,s3,F.legra); P(p,a0+3,a0+4.2,y0,y0+bh,e3,s3,F.legra); P(p,a1-4.2,a1-3,y0,y0+bh,e3,s3,F.legra) }
     else { var e2=a1, s2=a1+depth;
       P(p,e2,s2,y0,y0+1,b0+3,b1-3,F.legra); P(p,e2,s2,y0,y0+bh,b0+3,b0+4.2,F.legra); P(p,e2,s2,y0,y0+bh,b1-4.2,b1-3,F.legra); P(p,s2-1,s2,y0,y0+bh*.8,b0+4.2,b1-4.2,F.legra) }
     var dir=NRM[n].clone().multiplyScalar(dist/100);
@@ -1857,18 +1859,18 @@ function kitTick(dt){
   hollow(2,62,80,204,0,58,'S',F.fridgeIn);
   [118,146,174].forEach(function(h){ K(4,60,h+.9,h+1.3,2,47,F.shelfGl,{cast:false}) });
   K(5,59,83,100,4,52,F.binGl); K(20,44,201,202,10,40,F.led,{cast:false});
-  hollow(2,62,204,260,0,58,'S',F.kInner,[232]);
-  var pz=door('Zamrzivač (NRKI519E41)',2.2,59.4,10.3,79.7,58,60,'S','a0');
+  hollow(2,62,206,257,0,58,'S',F.kInner,[232]);
+  var pz=door('Zamrzivač (NRKI519E41)',2.2,59.4,10.3,79.7,58,60,'S','a0',null,88);
   P(pz,3.5,58,12,78,55.5,58,F.fridgeIn); P(pz,6,56,40,48,49,55.5,F.binGl); reg(pz);
-  var pf=door('Frižider (NRKI519E41)',2.2,59.4,80.3,203.7,58,60,'S','a0');
+  var pf=door('Frižider (NRKI519E41)',2.2,59.4,80.3,203.7,58,60,'S','a0',null,88);
   P(pf,3.5,58,82,202,55,58,F.fridgeIn);
   [110,140,170,192].forEach(function(h){ P(pf,6,56,h,h+8,48.5,55,F.binGl) }); reg(pf);
-  reg(flap('Gornji T1',2.2,61.8,204.3,259.7,58,60,'S',true));
+  reg(door('T1-G',2.2,61.8,204.3,256.7,58,60,'S','a0',null,88));
   // T2 — ladice, rerna, MW, klapna, gornji
   hollow(62,122,10,85,0,58,'S');
-  reg(drawer('Ladica T2 donja',62.2,121.8,10.3,47.2,58,60,'S',50,45));
-  reg(drawer('Ladica T2 gornja',62.2,121.8,47.8,84.7,58,60,'S',50,45));
-  K(64,120,47.2,47.8,58.6,60,F.blackMat,{r:.0005});
+  reg(drawer('Ladica T2 donja',62.2,121.8,10.3,45.5,58,60,'S',50,45));
+  reg(drawer('Ladica T2 gornja',62.2,121.8,49.5,84.7,58,60,'S',50,45));
+  K(62.2,121.8,44.5,50.5,56.4,58,F.blackMat,{r:.0005});
   hollow(62,122,85,145,0,58,'S',F.blackMat);
   hollow(65,119,88,132,4,57,'S',F.ovenIn);
   [100,114].forEach(function(h){ K(67,117,h,h+.5,6,55,F.chrome,{cast:false}) });
@@ -1885,8 +1887,8 @@ function kitTick(dt){
   P(pm,66,100,149,180,57.4,57.6,F.steel); reg(pm);
   hollow(62,122,184,204,0,58,'S');
   reg(flap('Klapna iznad MW',62.2,121.8,184.1,203.7,58,60,'S',true));
-  hollow(62,122,204,260,0,58,'S',F.kInner,[232]);
-  reg(flap('Gornji T2',62.2,121.8,204.3,259.7,58,60,'S',true));
+  hollow(62,122,204,257,0,58,'S',F.kInner,[230]);
+  reg(door('T2-G',62.2,121.8,204.3,256.7,58,60,'S','a0'));
   contact(X0+.62,Z0+.33,1.22,.7,.35,true);
 
   /* ================= ISTOK: E1 LeMans · E2 ladice ================= */
@@ -1897,8 +1899,9 @@ function kitTick(dt){
   K(130,132,10,82,0,60,F.smoked);                                             // E0 slijepa maska
   K(130,132,10,82,157,161,F.smoked);
   K(130.6,132,82,86,0,161,F.blackMat,{r:.0005});
-  [[10.3,33.2],[34.7,57.6],[59.1,82]].forEach(function(d,i){ reg(drawer('Ladica E2 '+(i+1),130,132,d[0],d[1],120.2,156.8,'W',45,40)) });
+  [[10.3,39.7],[43.7,66.7],[67,82]].forEach(function(d,i){ reg(drawer('Ladica E2 '+(i+1),130,132,d[0],d[1],120.2,156.8,'W',45,40)) });
 
+  K(132,133.6,38.7,44.7,120.2,156.8,F.blackMat,{r:.0005});   // Gola C izmedju ladica
   // ---- LeMans II u E1 (Kesseböhmer, front 600, "rechts ausschwenkend"): jedna polica po nivou, 2 nivoa.
   //      Vrata imaju šarke na sjevernoj strani (uz slijepi dio i T2) i otvaraju se do 90°, uz front T2.
   //      Osovina je na prednjoj ivici korpusa, na granici slijepog dijela i otvora.
@@ -1983,9 +1986,8 @@ function kitTick(dt){
   hollow(62,127,10,86,163,221,'N',null,null,true);   // bez gornje ploče — tu je korito sudopere
   var SX=X0+.945, SZ=Z0+1.91;
   cyl(.022,.022,.10,F.steel,SX,.64,SZ,{seg:20}); tube([[SX,.60,SZ],[SX,.52,SZ+.02],[SX,.50,SZ+.10],[SX+.30,.50,Z0+2.17],[X0+1.53,.50,Z0+2.17]],.02,F.steel,{seg:40});
-  K(66,92,12,52,168,200,F.legra,{r:.01}); K(97,123,12,52,168,200,F.legra,{r:.01});
-  reg(door('Sudopera lijeva vrata',62.2,94.3,10.3,82,161,163,'N','a0'));
-  reg(door('Sudopera desna vrata',94.7,126.8,10.3,82,161,163,'N','a1'));
+  var pk=drawer('Kante ispod sudopere',62.2,126.8,10.3,82,161,163,'N',42,38);
+  P(pk,67,92,15,52,167,203,F.legra,{r:.01}); P(pk,97,122,15,52,167,203,F.legra,{r:.01}); reg(pk);
   contact(X0+.65,Z1-.30,1.4,.6,.35,true);
 
   /* ================= radna ploča, ploča, sudopera, obloga ================= */
@@ -2017,39 +2019,41 @@ function kitTick(dt){
     return p;
   }
   // U0 iznad garaže (drži ugao, slijepi dio s kanalom nape)
-  hollow(122,155,150,260,0,33,'S',F.kInner,[180,204,232]);
-  K(155,190,150,260,5,35,F.carcass);
-  reg(GF(door('U0 vrata',122.2,154.8,148,203.7,33,35,'S','a0',F.kUpper),122.2,154.8,148,203.7,33,35,'S'));
-  reg(GF(flap('U0 klapna',122.2,154.8,204.3,259.7,33,35,'S',true,F.kUpper),122.2,154.8,204.3,259.7,33,35,'S'));
+  hollow(122,155,150,257,0,33,'S',F.kInner,[180,204,232]);
+  K(155,190,150,257,5,35,F.carcass);
+  reg(GF(door('U0 vrata',122.2,154.8,148,256.7,33,35,'S','a0',F.kUpper,86),122.2,154.8,148,256.7,33,35,'S'));
   // U1 uski 25
-  hollow(157,190,150,260,35,60,'W',F.kInner,[180,204,232]);
-  reg(GF(door('U1 vrata',155,157,148,203.7,35.2,59.8,'W','b1',F.kUpper),155,157,148,203.7,35.2,59.8,'W'));
-  reg(GF(flap('U1 klapna',155,157,204.3,259.7,35.2,59.8,'W',true,F.kUpper),155,157,204.3,259.7,35.2,59.8,'W'));
+  hollow(157,190,150,257,35,60,'W',F.kInner,[180,204,232]);
+  reg(GF(door('U1 vrata',155,157,148,256.7,35.2,59.8,'W','b1',F.kUpper),155,157,148,256.7,35.2,59.8,'W'));
   // U2 napa
-  hollow(157,190,171,260,60,120,'W',F.kInner,[204,232]);
-  K(160,190,150,170.8,64.3,117.7,F.steel,{r:.002});
-  K(155,157,150,158,60.2,119.8,F.steel,{r:.001});
-  reg(door('U2 vrata (napa BHI611ES)',155,157,158.3,203.7,60.2,119.8,'W','b1'));
-  reg(flap('U2 klapna',155,157,204.3,259.7,60.2,119.8,'W',true));
+  hollow(157,190,171,257,60,120,'W',F.kInner,[204,232]);
+  K(160,190,150,170.8,64.3,117.7,F.blackMat,{r:.002});
+  K(155,157,150,158,60.2,119.8,F.blackMat,{r:.001});
+  reg(door('U2 vrata (napa BHI611ES)',155,157,158.3,256.7,60.2,119.8,'W','b1'));
   // U3
-  hollow(157,190,150,260,120,186,'W',F.kInner,[180,204,232]);
-  reg(GF(door('U3 lijeva vrata',155,157,148,203.7,120.2,152.8,'W','b0',F.kUpper),155,157,148,203.7,120.2,152.8,'W'));
-  reg(GF(door('U3 desna vrata',155,157,148,203.7,153.2,185.8,'W','b1',F.kUpper),155,157,148,203.7,153.2,185.8,'W'));
-  reg(GF(flap('U3 klapna',155,157,204.3,259.7,120.2,185.8,'W',true,F.kUpper),155,157,204.3,259.7,120.2,185.8,'W'));
+  hollow(157,190,150,257,120,186,'W',F.kInner,[180,204,232]);
+  reg(GF(door('U3 lijeva vrata',155,157,148,256.7,120.2,152.8,'W','b0',F.kUpper),155,157,148,256.7,120.2,152.8,'W'));
+  reg(GF(door('U3 desna vrata',155,157,148,256.7,153.2,185.8,'W','b1',F.kUpper,86),155,157,148,256.7,153.2,185.8,'W'));
   // UA nad MZS, UB ocjeđivač nad sudoperom, UC police
-  hollow(0,62,150,260,188,221,'N',F.kInner,[180,204,232]);
-  reg(GF(door('UA lijeva vrata',0.2,30.8,148,203.7,186,188,'N','a0',F.kUpper),0.2,30.8,148,203.7,186,188,'N'));
-  reg(GF(door('UA desna vrata',31.2,61.8,148,203.7,186,188,'N','a1',F.kUpper),31.2,61.8,148,203.7,186,188,'N'));
-  reg(GF(flap('UA klapna',0.2,61.8,204.3,259.7,186,188,'N',true,F.kUpper),0.2,61.8,204.3,259.7,186,188,'N'));
-  hollow(62,127,150,260,188,221,'N',F.kInner,[204,232]);
+  hollow(31,62,150,257,188,221,'N',F.kInner,[178,204,231]);
+  // UV — vitrina na otvoru: crni alu okvir, dimljeno staklo, staklene police, LED
+  var vGl=std({color:'#4a4038',roughness:.04,transparent:true,opacity:.28,env:.9}); vGl.depthWrite=false;
+  K(0,31,150,152,188,221,F.blackMat,{r:.001}); K(0,31,255,257,188,221,F.blackMat,{r:.001}); K(0,2,152,255,188,190,F.blackMat,{r:.001}); K(0,2,152,255,219,221,F.blackMat,{r:.001});
+  K(2,31,152,255,219.2,221,F.smoked,{r:.001}); K(29.2,31,152,255,188,219.2,F.smoked,{r:.001}); K(.4,1,152,255,190,219,vGl,{cast:false,r:.001});
+  [178,204,231].forEach(function(h){ K(1.5,29,h-.4,h+.4,190.5,219,F.shelfGl,{cast:false,r:.001}) }); K(28,28.7,152.5,254.5,218,218.7,F.led,{cast:false,r:.001});
+  [[8,152],[18,178.4],[10,204.4],[20,231.4]].forEach(function(q,i){ cyl(.035,.026,.10+.03*(i%2),i%2?F.smoked:F.kInner,X0+q[0]/100,(q[1]+5+1.5*(i%2))/100,Z0+2.03,{seg:24}) });
+  var pv=door('Vitrina',.2,30.8,148,150,186,188,'N','a1',F.blackMat);
+  P(pv,.2,30.8,254.7,256.7,186,188,F.blackMat); P(pv,.2,2.2,150,254.7,186,188,F.blackMat); P(pv,28.8,30.8,150,254.7,186,188,F.blackMat); P(pv,2.2,28.8,150,254.7,186.6,187.2,vGl,{cast:false}); reg(pv);
+  reg(GF(door('UA desna vrata',31.2,61.8,148,256.7,186,188,'N','a1',F.kUpper),31.2,61.8,148,256.7,186,188,'N'));
+  hollow(62,127,150,257,188,221,'N',F.kInner,[204,232]);
   for(var r1=0;r1<14;r1++){ K(66+r1*4.3,66.6+r1*4.3,160,175,192,216,F.chrome,{cast:false,r:.001}) }
   K(65,124,159,160,190,218,F.chrome); K(65,124,183,184,190,218,F.chrome);
   for(r1=0;r1<9;r1++){ K(66+r1*6.6,67+r1*6.6,184,196,194,214,F.chrome,{cast:false,r:.001}) }
-  reg(GF(door('UB lijeva vrata (ocjeđivač)',62.2,94.3,148,203.7,186,188,'N','a0',F.kUpper),62.2,94.3,148,203.7,186,188,'N'));
-  reg(GF(door('UB desna vrata (ocjeđivač)',94.7,126.8,148,203.7,186,188,'N','a1',F.kUpper),94.7,126.8,148,203.7,186,188,'N'));
-  reg(GF(flap('UB klapna',62.2,126.8,204.3,259.7,186,188,'N',true,F.kUpper),62.2,126.8,204.3,259.7,186,188,'N'));
-  K(127,129,150,260,188,221,F.smoked); K(151,153,150,260,188,221,F.smoked);
-  [150,186,222,258].forEach(function(h){ K(129,151,h,h+2,188,219,F.smoked,{r:.001}) });
+  reg(GF(door('UB lijeva vrata (ocjeđivač)',62.2,94.3,148,256.7,186,188,'N','a0',F.kUpper),62.2,94.3,148,256.7,186,188,'N'));
+  reg(GF(door('UB desna vrata (ocjeđivač)',94.7,126.8,148,256.7,186,188,'N','a1',F.kUpper),94.7,126.8,148,256.7,186,188,'N'));
+  K(127,129,150,257,188,221,F.smoked); K(151,153,150,257,188,221,F.smoked);
+  [150,185,220,255].forEach(function(h){ K(129,151,h,h+2,188,219,F.smoked,{r:.001}) });
+  K(155,157,148,256.7,186.1,190,F.smoked); K(122,155,257,260,10,32.8,F.blackMat,{r:.0005}); K(157.2,190,257,260,35,186,F.blackMat,{r:.0005}); K(0,153,257,260,188.2,221,F.blackMat,{r:.0005}); K(2,122,257,260,40,57.8,F.blackMat,{r:.0005});
   // LED 3000 K
   K(157,159,149.4,149.8,35,186,F.led,{cast:false,r:.0005});
   K(0,153,149.4,149.8,188,190,F.led,{cast:false,r:.0005});
