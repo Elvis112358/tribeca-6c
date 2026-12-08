@@ -543,7 +543,7 @@ body.touch.walking #joy{display:block}
 
           <h3>Kuhinja G2: U u 190 × 221, do spuštenog plafona na 260</h3>
           <p>Tri zone, svaka uz svoj priključak. <strong>Sjever je čuvanje</strong>: ugradbeni frižider Gorenje NRKI519E41 (193 cm) odmah uz otvor, pa kolona s rernom BOS6737E13BG na 85–145 cm, u visini pojasa, i mikrovalnom BM251SG2BG iznad nje. <strong>Istok je kuhanje</strong>: indukcija GI6431BFZ nad LeMans uglom, ladice 37 i napa BHI611ES skrivena u gornjem elementu. <strong>Jug je pranje</strong>: mašina za suđe 60 (GV16D5) i sudopera 65 uz cijevnu vertikalu.</p>
-          <p>Između kolone i istočnog reda ostaje <strong>garaža aparata</strong> od 68 × 60 cm, s odlaganjem odmah do rerne. Iznad nje je gornji element U0, koji drži ugao; kroz njegov slijepi dio ide kanal nape do okna. Prolaz između fronti je <span class="num">101 cm</span>.</p>
+          <p>Između kolone i istočnog reda ostaje <strong>garaža aparata</strong> od 68 × 60 cm, s odlaganjem odmah do rerne. Iznad nje je otvorena niša U0 sa staklenim policama i crnim lajsnama; kroz slijepi dio iza nje ide kanal nape do okna. Prolaz između fronti je <span class="num">101 cm</span>.</p>
           <ul>
             <li><strong>Fronte:</strong> dimljeni hrast bez ručki, crni mat Gola profili, gornje fronte 2 cm ispod korpusa kao hvat.</li>
             <li><strong>Ploča i zid:</strong> calacatta 4 cm i obloga 90–150 cm.</li>
@@ -554,13 +554,11 @@ body.touch.walking #joy{display:block}
             <p>Mjere, liste korpusa i fronti, niše uređaja i instalacije su u zasebnom dokumentu <strong>Kuhinja 6C stolarski set G2</strong>; ovaj model pokazuje kako kuhinja stoji u prostoru.</p>
           </div>
 
-          <h3>Staklena pregrada: klizna krila koja se razmiču na sredinu</h3>
-          <p>Otvor kuhinje je <span class="num">221 cm</span>, ali se kroz njega prolazi samo između redova, širinom od <span class="num">102 cm</span>. Lijevo je kolona frižidera, desno kraj reda sa sudoperom. Tu idu dva <strong>fiksna stakla</strong> (60 i 59 cm), a prolaz zatvaraju <strong>dva klizna krila</strong> po 56 cm. Kad se otvore, svako se povuče ispred svog fiksnog stakla, pa prolaz ostaje pun.</p>
+          <h3>Klizna pregrada: četiri krila u crnoj kutiji</h3>
+          <p>Kuhinja je inače potpuno otvorena. Četiri staklena krila po <span class="num">43 cm</span> složena su u <strong>crnoj drvenoj kutiji</strong> (<span class="num">70 × 19 cm</span>, od poda do plafona), koja pokriva čelo pregradnog zida i lijevu stranu frižidera. Izvučena zatvaraju cijeli otvor do zida trpezarije.</p>
           <ul>
-            <li><strong>Zašto ne krilna vrata:</strong> krilo od 90 cm bi se otvaralo ili u dnevni, preko puta do trpezarije, ili u kuhinju, gdje udara u ladice.</li>
-            <li><strong>Zašto ne harmonika:</strong> dihtuje najslabije, a složena krila uvijek negdje zauzmu 15–20 cm prolaza.</li>
-            <li><strong>Mirisi:</strong> staklo ide od poda do plafona, s fiksnim nadsvjetlom iznad 220 cm. U njemu je skrivena šina, a krila imaju četkaste dihtunge po obodu i na sudaru. Napa radi bolje kad je pregrada zatvorena, jer vuče iz manjeg prostora.</li>
-            <li><strong>Izvedba:</strong> tanki crni čelični profili 25 mm, isti ton kao Gola profili i uređaji. Kaljeno staklo 8 mm, klizni okovi s mekim zatvaranjem. Pravi se po mjeri, kao i kuhinja.</li>
+            <li><strong>Frižider:</strong> vrata se sada otvaraju preko 90°, jer uz njih više nema fiksnog stakla.</li>
+            <li><strong>Izvedba:</strong> teleskopski sistem na plafonskoj šini, bez šine na podu; tanki crni profili, kaljeno staklo, četkasti dihtunzi na preklopima.</li>
           </ul>
 
           <div class="callout">
@@ -1860,12 +1858,12 @@ function kitTick(dt){
   [118,146,174].forEach(function(h){ K(4,60,h+.9,h+1.3,2,47,F.shelfGl,{cast:false}) });
   K(5,59,83,100,4,52,F.binGl); K(20,44,201,202,10,40,F.led,{cast:false});
   hollow(2,62,206,257,0,58,'S',F.kInner,[232]);
-  var pz=door('Zamrzivač (NRKI519E41)',2.2,59.4,10.3,79.7,58,60,'S','a0',null,88);
+  var pz=door('Zamrzivač (NRKI519E41)',2.2,59.4,10.3,79.7,58,60,'S','a0',null,100);
   P(pz,3.5,58,12,78,55.5,58,F.fridgeIn); P(pz,6,56,40,48,49,55.5,F.binGl); reg(pz);
-  var pf=door('Frižider (NRKI519E41)',2.2,59.4,80.3,203.7,58,60,'S','a0',null,88);
+  var pf=door('Frižider (NRKI519E41)',2.2,59.4,80.3,203.7,58,60,'S','a0',null,100);
   P(pf,3.5,58,82,202,55,58,F.fridgeIn);
   [110,140,170,192].forEach(function(h){ P(pf,6,56,h,h+8,48.5,55,F.binGl) }); reg(pf);
-  reg(door('T1-G',2.2,61.8,204.3,256.7,58,60,'S','a0',null,88));
+  reg(door('T1-G',2.2,61.8,204.3,256.7,58,60,'S','a0',null,100));
   // T2 — ladice, rerna, MW, klapna, gornji
   hollow(62,122,10,85,0,58,'S');
   reg(drawer('Ladica T2 donja',62.2,121.8,10.3,45.5,58,60,'S',50,45));
@@ -1893,15 +1891,15 @@ function kitTick(dt){
 
   /* ================= ISTOK: E1 LeMans · E2 ladice ================= */
   K(136,190,0,10,0,161,F.blackMat);
-  hollow(132,190,10,86,0,120,'W');                                          // E1 (osovina + međupod u LeMans bloku)
-  hollow(132,190,10,86,120,157,'W');
+  hollow(132,190,10,86,0,124,'W');                                          // E1 (osovina + međupod u LeMans bloku)
+  hollow(132,190,10,86,124,157,'W');
   K(132,190,10,86,157,190,F.carcass);
-  K(130,132,10,82,0,60,F.smoked);                                             // E0 slijepa maska
+  K(130,132,10,82,0,64,F.smoked);                                             // E0 slijepa maska
   K(130,132,10,82,157,161,F.smoked);
   K(130.6,132,82,86,0,161,F.blackMat,{r:.0005});
-  [[10.3,39.7],[43.7,66.7],[67,82]].forEach(function(d,i){ reg(drawer('Ladica E2 '+(i+1),130,132,d[0],d[1],120.2,156.8,'W',45,40)) });
+  [[10.3,39.7],[43.7,66.7],[67,82]].forEach(function(d,i){ reg(drawer('Ladica E2 '+(i+1),130,132,d[0],d[1],124.2,156.8,'W',45,40)) });
 
-  K(132,133.6,38.7,44.7,120.2,156.8,F.blackMat,{r:.0005});   // Gola C izmedju ladica
+  K(132,133.6,38.7,44.7,124.2,156.8,F.blackMat,{r:.0005});   // Gola C izmedju ladica
   // ---- LeMans II u E1 (Kesseböhmer, front 600, "rechts ausschwenkend"): jedna polica po nivou, 2 nivoa.
   //      Vrata imaju šarke na sjevernoj strani (uz slijepi dio i T2) i otvaraju se do 90°, uz front T2.
   //      Osovina je na prednjoj ivici korpusa, na granici slijepog dijela i otvora.
@@ -1926,16 +1924,16 @@ function kitTick(dt){
       for(var i=0;i<PTS.length;i+=6) cyl(.0025,.0025,.046,F.railA,PTS[i][0]*.99,y+.039,PTS[i][1]*.99,{parent:par,seg:8});
       rb(.06,.012,.05,.004,F.railA,.20,y-.012,-.02,{parent:par});            // prihvat nosača ispod manjeg režnja
     }
-    var AX={a:136,b:62};                                                      // osovina
-    var piv=W(130,0,60), part=mkPart('LeMans E1',piv,3.4);
+    var AX={a:136,b:66};                                                      // osovina
+    var piv=W(130,0,64), part=mkPart('LeMans E1',piv,3.4);
     function loc(a,b){ return [X0+a/100-piv.x, Z0+b/100-piv.z] }
     var gDoor=new TH.Group(); part.g.add(gDoor);
-    P(part,130,132,10.3,82,60.2,119.8,F.smoked,{parent:gDoor});
+    P(part,130,132,10.3,82,64.2,123.8,F.smoked,{parent:gDoor});
     var ax=loc(AX.a,AX.b);
     cyl(.012,.012,.672,F.legra,ax[0],.118+.336,ax[1],{parent:part.g,seg:20});   // osovina 672 mm (dno 11,8 → međupod 79)
     cyl(.025,.025,.021,F.legra,ax[0],.128,ax[1],{parent:part.g,seg:24});
     cyl(.025,.025,.013,F.legra,ax[0],.783,ax[1],{parent:part.g,seg:24});
-    K(132,190,79,80.8,0,120,F.kInner);                                        // međupod pod pločom
+    K(132,190,79,80.8,0,124,F.kInner);                                        // međupod pod pločom
     var LV=[.24,.54], trays=[], arms=[];
     LV.forEach(function(y){
       var g=new TH.Group(); part.g.add(g); tray(g,y); trays.push(g);
@@ -1943,7 +1941,7 @@ function kitTick(dt){
       cyl(.02,.02,.04,F.legra,ax[0],y-.01,ax[1],{parent:part.g,seg:16});       // glava nosača na osovini
     });
     function L(a,b,k){return a+(b-a)*k}
-    var C0={a:161,b:66,t:90}, C1={a:114,b:86,t:0};                            // zatvoreno / izvučeno (centar police u cm, ugao u °)
+    var C0={a:161,b:70,t:90}, C1={a:114,b:90,t:0};                            // zatvoreno / izvučeno (centar police u cm, ugao u °)
     function setTray(i,f){
       var g=trays[i], a=L(C0.a,C1.a,f), b=L(C0.b,C1.b,f), th=L(C0.t,C1.t,f)*Math.PI/180, o=loc(a,b);
       g.position.set(o[0],0,o[1]); g.rotation.y=th;
@@ -1999,8 +1997,8 @@ function kitTick(dt){
   cyl(.022,.026,.04,F.blackMat,SX,.92,Z0+2.14,{seg:32});
   tube([[SX,.94,Z0+2.14],[SX,1.18,Z0+2.14],[SX,1.30,Z0+2.08],[SX,1.27,Z0+1.97],[SX,1.15,Z0+1.935]],.011,F.blackMat,{seg:60});
   cyl(.006,.006,.07,F.blackMat,SX+.04,.99,Z0+2.14,{seg:10,rz:-1.2});
-  K(134,186,90,90.6,60.25,119.75,F.blackGlass,{r:.003});
-  var zr=[[147,73,.08],[176,73,.06],[147,106,.07],[176,106,.095]];
+  K(134,186,90,90.6,64.25,123.75,F.blackGlass,{r:.003});
+  var zr=[[147,77,.08],[176,77,.06],[147,110,.07],[176,110,.095]];
   for(var q=0;q<4;q++){ var rg=new TH.Mesh(new TH.RingGeometry(zr[q][2]-.004,zr[q][2],48),F.induct); rg.rotation.x=-Math.PI/2; rg.position.set(X0+zr[q][0]/100,.9065,Z0+zr[q][1]/100); gFurn.add(rg) }
   K(188,190,90,150,5,190,F.kWall,{r:.001}); K(160,188,90,150,5,7,F.kWall,{r:.001});
   K(122,160,90,150,0,2,F.kWall,{r:.001}); K(0,153,90,150,219,221,F.kWall,{r:.001});
@@ -2019,21 +2017,22 @@ function kitTick(dt){
     return p;
   }
   // U0 iznad garaže (drži ugao, slijepi dio s kanalom nape)
-  hollow(122,155,150,257,0,33,'S',F.kInner,[180,204,232]);
+  
   K(155,190,150,257,5,35,F.carcass);
-  reg(GF(door('U0 vrata',122.2,154.8,148,256.7,33,35,'S','a0',F.kUpper,86),122.2,154.8,148,256.7,33,35,'S'));
+  K(123.8,155,152,255,.8,2,F.smoked,{r:.001}); K(122,155,150,152,2,33,F.smoked,{r:.001}); K(153.2,155.1,150,257,2,35,F.smoked,{r:.001}); K(122,155,255,257,0,35,F.smoked,{r:.001});
+  [178,204,231].forEach(function(h){ K(122,153.2,h-.4,h+.4,2,31,F.shelfGl,{cast:false,r:.001}); K(122,153.2,h-.8,h+.8,31,32.2,F.blackMat,{r:.001}) }); K(152.4,153.1,152.5,254.5,3,3.8,F.led,{cast:false,r:.001});
   // U1 uski 25
-  hollow(157,190,150,257,35,60,'W',F.kInner,[180,204,232]);
-  reg(GF(door('U1 vrata',155,157,148,256.7,35.2,59.8,'W','b1',F.kUpper),155,157,148,256.7,35.2,59.8,'W'));
+  hollow(157,190,150,257,35,64,'W',F.kInner,[180,204,232]);
+  reg(GF(door('U1 vrata',155,157,148,256.7,35.2,63.8,'W','b1',F.kUpper),155,157,148,256.7,35.2,63.8,'W'));
   // U2 napa
-  hollow(157,190,171,257,60,120,'W',F.kInner,[204,232]);
-  K(160,190,150,170.8,64.3,117.7,F.blackMat,{r:.002});
-  K(155,157,150,158,60.2,119.8,F.blackMat,{r:.001});
-  reg(door('U2 vrata (napa BHI611ES)',155,157,158.3,256.7,60.2,119.8,'W','b1'));
+  hollow(157,190,171,257,64,124,'W',F.kInner,[204,232]);
+  K(160,190,150,170.8,68.3,121.7,F.blackMat,{r:.002});
+  K(155,157,150,158,64.2,123.8,F.blackMat,{r:.001});
+  reg(door('U2 vrata (napa BHI611ES)',155,157,158.3,256.7,64.2,123.8,'W','b1'));
   // U3
-  hollow(157,190,150,257,120,186,'W',F.kInner,[180,204,232]);
-  reg(GF(door('U3 lijeva vrata',155,157,148,256.7,120.2,152.8,'W','b0',F.kUpper),155,157,148,256.7,120.2,152.8,'W'));
-  reg(GF(door('U3 desna vrata',155,157,148,256.7,153.2,185.8,'W','b1',F.kUpper,86),155,157,148,256.7,153.2,185.8,'W'));
+  hollow(157,190,150,257,124,186,'W',F.kInner,[180,204,232]); K(157,189,152,255,154.1,155.9,F.kInner);
+  reg(GF(door('U3 lijeva vrata',155,157,148,256.7,124.2,154.8,'W','b0',F.kUpper),155,157,148,256.7,124.2,154.8,'W'));
+  reg(GF(door('U3 desna vrata',155,157,148,256.7,155.2,185.8,'W','b0',F.kUpper),155,157,148,256.7,155.2,185.8,'W'));
   // UA nad MZS, UB ocjeđivač nad sudoperom, UC police
   hollow(31,62,150,257,188,221,'N',F.kInner,[178,204,231]);
   // UV — vitrina na otvoru: crni alu okvir, dimljeno staklo, staklene police, LED
@@ -2466,39 +2465,40 @@ function tagDoor(d,obj){ obj.traverse(function(o){ if(o.isMesh) o.userData.door=
     }});
 })();
 
-/* ---- STAKLENA PREGRADA KUHINJE — X 6.05, Z 3.59–5.80 (221 cm), od poda do plafona.
-       Fiksno staklo ispred kolone frižidera i ispred kraja južnog reda; dva klizna krila po 56 cm
-       razmiču se na sredinu i parkiraju ispred fiksnih stakala. Tanki crni profili 25 mm, kaljeno staklo 8 mm. ---- */
-(function kitchenGlass(){
-  var Z0=3.59, Z1=5.80, ZA=4.19, ZB=5.21, HT=2.20, P=.025, Dp=.04;
-  var GX=6.035, SX=5.975;
-  function pane(x,z0,z1,y0,y1,parent){
-    var o={parent:parent||gShell};
-    rb(Dp,y1-y0,P,.002,F.blackM,x,(y0+y1)/2,z0+P/2,o);
-    rb(Dp,y1-y0,P,.002,F.blackM,x,(y0+y1)/2,z1-P/2,o);
-    rb(Dp,P,z1-z0,.002,F.blackM,x,y0+P/2,(z0+z1)/2,o);
-    rb(Dp,P,z1-z0,.002,F.blackM,x,y1-P/2,(z0+z1)/2,o);
-    var g=new TH.Mesh(new TH.PlaneGeometry(z1-z0-2*P, y1-y0-2*P), MAT.glass);
-    g.rotation.y=Math.PI/2; g.position.set(x,(y0+y1)/2,(z0+z1)/2); g.renderOrder=3;
-    (parent||gShell).add(g);
+/* ---- KLIZNA PREGRADA KUHINJE iz 4 krila + crna drvena kutija.
+       Kutija 70 × 19 cm, od poda do plafona, stoji ispred čela pregradnog zida (10 cm) i boka frižidera (60 cm).
+       U njoj su složena 4 teleskopska staklena krila na plafonskoj šini; izvučena zatvaraju cijelu kuhinju (Z 4.19–5.80). ---- */
+(function kitchenBox(){
+  var ZA=3.49, ZB=4.19, ZE=5.80, XF=5.86, XK=6.05, HP=2.64, P=.025, Dp=.026, PITCH=.038, N=4, OV=.03;
+  var BK=std({color:'#2B2724', map:T(CV_WALNUT,.45,1.1), bumpMap:TB(CV_WALNUT,.45,1.1), bumpScale:.0005, roughness:.6, env:.45});
+  var DK=std({color:'#141312', roughness:.85, env:.2});
+  // kutija: lice prema dnevnom, strana prema hodniku, plafon kutije; južna strana otvorena za krila
+  rb(.02,H,ZB-ZA,.003,BK,XF+.01,H/2,(ZA+ZB)/2);
+  rb(XK-XF-.02,H,.02,.002,BK,(XF+.02+XK)/2,H/2,ZA+.01);
+  rb(XK-XF-.02,.03,ZB-ZA-.02,.001,DK,(XF+.02+XK)/2,H-.016,(ZA+.02+ZB)/2,{cast:false});
+  rb(.006,H,ZB-ZA-.03,.001,DK,XK-.004,H/2,(ZA+ZB)/2,{cast:false});
+  // plafonska šina preko cijelog otvora
+  rb(N*PITCH+.012,.035,ZE-ZB,.002,F.blackM,6.026-(N-1)*PITCH/2,H-.018,(ZB+ZE)/2,{cast:false});
+  // dočeknik na zidu prema trpezariji
+  rb(.034,HP,.014,.002,F.blackM,6.026,HP/2,ZE-.019);
+  rb(.018,H,.008,.001,BK,6.060,H/2,ZA-.003,{cast:false});
+  var W=((ZE-.028)-(ZB-OV)+(N-1)*OV)/N, G=[];
+  function pane(x,g){
+    var y0=.012,y1=HP+.02,o={parent:g};
+    rb(Dp,y1-y0,P,.002,F.blackM,x,(y0+y1)/2,P/2,o); rb(Dp,y1-y0,P,.002,F.blackM,x,(y0+y1)/2,W-P/2,o);
+    rb(Dp,P,W,.002,F.blackM,x,y0+P/2,W/2,o); rb(Dp,P,W,.002,F.blackM,x,y1-P/2,W/2,o);
+    var m=new TH.Mesh(new TH.PlaneGeometry(W-2*P,y1-y0-2*P),MAT.glass); m.rotation.y=Math.PI/2; m.position.set(x,(y0+y1)/2,W/2); m.renderOrder=3; g.add(m);
   }
-  pane(GX,Z0,ZA,0,HT); pane(GX,ZB,Z1,0,HT); pane(GX,Z0,Z1,HT,H);
-  rb(.07,.05,Z1-Z0,.004,F.blackM,(GX+SX)/2,HT+.025,(Z0+Z1)/2);
-  rb(.03,.008,Z1-Z0,.002,F.blackM,SX,.004,(Z0+Z1)/2,{cast:false});
-  var LW=.56, closed=[ZA-.02, ZB+.02-LW], open=[Z0+.02, Z1-.02-LW], G=[];
-  for(var i=0;i<2;i++){
-    var pg=new TH.Group(); gShell.add(pg); G.push(pg);
-    pane(SX,0,LW,.012,HT-.012,pg);
-    var hz = i===0 ? LW-.06 : .06;
-    rb(.02,.60,.018,.008,F.blackM,SX-.035,1.05,hz,{parent:pg});
-    rb(.03,.012,.012,.004,F.blackM,SX-.022,1.33,hz,{parent:pg}); rb(.03,.012,.012,.004,F.blackM,SX-.022,.77,hz,{parent:pg});
-    rb(.006,HT-.03,.008,.002,F.matte,SX,HT/2,i===0?LW-.004:.004,{parent:pg,cast:false});
+  for(var i=0;i<N;i++){
+    var g=new TH.Group(); gShell.add(g); G.push(g);
+    pane(6.026-i*PITCH,g);                                   // krilo 0 (vodeće) je najbliže kuhinji
   }
-  COLLIDERS.push({x0:5.94,x1:6.06,z0:Z0,z1:ZA+.03});
-  COLLIDERS.push({x0:5.94,x1:6.06,z0:ZB-.03,z1:Z1});
-  var c={x0:5.92,x1:6.08,z0:ZA,z1:ZB,off:false}; COLLIDERS.push(c);
-  var d={kind:'slide', name:'Kuhinja', cur:0, tgt:0, c:c, mid:new TH.Vector3(6.0,1.0,(ZA+ZB)/2),
-    apply:function(e){ for(var k=0;k<2;k++) G[k].position.z = closed[k]+(open[k]-closed[k])*e } };
+  rb(.012,.40,.03,.004,F.blackM,6.026-.018,1.05,W-.045,{parent:G[0],cast:false});   // hvat vodećeg krila
+  var park=ZB-.012-W;
+  COLLIDERS.push({x0:XF-.01,x1:XK,z0:ZA,z1:ZB});
+  var c={x0:5.86,x1:6.08,z0:ZB,z1:5.21,off:true}; COLLIDERS.push(c);
+  var d={kind:'slide', name:'Kuhinja', cur:1, tgt:1, c:c, mid:new TH.Vector3(6.0,1.0,4.70),
+    apply:function(e){ for(var k=0;k<N;k++){ var out=(ZE-.028)-W-k*(W-OV); G[k].position.z=out+(park-out)*e } } };
   G.forEach(function(g){ tagDoor(d,g) }); DOORS.push(d); setDoor(d);
 })();
 
