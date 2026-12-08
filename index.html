@@ -1765,7 +1765,8 @@ F.kWall    = std({color:'#ffffff', map:F.calacatta.map, roughness:.16, clearcoat
 F.kUpper   = std({color:'#ffffff', map:F.smoked.map, bumpMap:F.smoked.bumpMap, bumpScale:.0006, roughness:.52, transparent:true, opacity:1});   // gornje fronte (Venan: dimljeno staklo)
 var KUPF=[];   // crni okviri staklenih gornjih vrata — vidljivi samo u stilu Venan
 F.blackMat = std({color:'#151515', roughness:.6, metalness:.2, env:.35});
-F.kInner   = std({color:'#d9d4cc', roughness:.72, env:.45});                 // unutrašnjost korpusa (svijetli iveral)
+F.kInner   = std({color:'#424346', roughness:.65, env:.45});                 // unutrašnjost korpusa (iveral antracit, kao u Blenderu)
+F.kCup     = std({color:'#d9d4cc', roughness:.72, env:.45});
 F.legra    = std({color:'#3a3b3e', roughness:.45, metalness:.55, env:.7});   // ladice / LeMans police antracit
 F.railA    = std({color:'#5a5c60', roughness:.3, metalness:.8, env:.8});
 F.chrome   = std({color:'#e4e6e8', roughness:.12, metalness:1, env:1.1});
@@ -2040,7 +2041,7 @@ function kitTick(dt){
   K(0,31,148,152,188,221,F.blackMat,{r:.001}); K(0,31,255,257,188,221,F.blackMat,{r:.001}); K(0,2,152,255,188,190,F.blackMat,{r:.001}); K(0,2,152,255,219,221,F.blackMat,{r:.001});
   K(2,31,152,255,219.2,221,F.smoked,{r:.001}); K(29.2,31,152,255,188,219.2,F.smoked,{r:.001}); K(.4,1,152,255,190,219,vGl,{cast:false,r:.001});
   [184,220].forEach(function(h){ K(1.5,29,h-.4,h+.4,190.5,219,F.shelfGl,{cast:false,r:.001}) }); K(28,28.7,152.5,254.5,218,218.7,F.led,{cast:false,r:.001});
-  [[8,152],[20,152],[18,184.4],[10,220.4]].forEach(function(q,i){ cyl(.035,.026,.10+.03*(i%2),i%2?F.smoked:F.kInner,X0+q[0]/100,(q[1]+5+1.5*(i%2))/100,Z0+2.03,{seg:24}) });
+  [[8,152],[20,152],[18,184.4],[10,220.4]].forEach(function(q,i){ cyl(.035,.026,.10+.03*(i%2),i%2?F.smoked:F.kCup,X0+q[0]/100,(q[1]+5+1.5*(i%2))/100,Z0+2.03,{seg:24}) });
   var pv=door('Vitrina',.2,30.8,148,150,186,188,'N','a1',F.blackMat);
   P(pv,.2,30.8,254.7,256.7,186,188,F.blackMat); P(pv,.2,2.2,150,254.7,186,188,F.blackMat); P(pv,28.8,30.8,150,254.7,186,188,F.blackMat); P(pv,2.2,28.8,150,254.7,186.6,187.2,vGl,{cast:false}); reg(pv);
   reg(GF(door('UA desna vrata',31.2,61.8,148,256.7,186,188,'N','a1',F.kUpper),31.2,61.8,148,256.7,186,188,'N'));
